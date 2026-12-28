@@ -24,11 +24,11 @@
 
 <!--
   모바일 청첩장 v18 — 영문 4종 WOFF2 내장(오프라인/인앱 100%) · 한글 Pretendard Variable 복원 · 3:4 COVER 영상 + 멀티스톱 그라데이션
-  - 9섹션 DOM 순서: cover → invitation → date → gallery → location → gift → fortune → bubble → seeyou
+  - 8섹션 DOM 순서: cover → invitation → gallery → location → gift → fortune → bubble → seeyou
   - 컬러 토큰: Ink #111111 · Warm Cream #F4F1EA + 섹션당 포인트 1색
-    (01 cover red #FF5A3C · 02 invitation red-deep #B8331F · 03 date red #FF5A3C ·
-     04 gallery cobalt #2B4BD8 · 05 location lime #D9FF35 · 06 gift red-deep #B8331F ·
-     07 fortune gold #E7B94E · 08 bubble mint #A7C9B9 (ink only) · 09 seeyou red #FF5A3C)
+    (01 cover red #FF5A3C · 02 invitation red-deep #B8331F · 03 gallery cobalt #2B4BD8 ·
+     04 location lime #D9FF35 · 05 gift red-deep #B8331F · 06 fortune gold #E7B94E ·
+     07 bubble mint #A7C9B9 (ink only) · 08 seeyou red #FF5A3C)
   - 타이포 (v17 — 영문 4대 폰트 WOFF2 @font-face data URI 직접 내장, 외부 CDN 차단 환경에서도 100% 렌더):
      ① Anton — 대형 강조 문구(A DAY TO REMEMBER. · FOUR WAYS TO SAY LOVE. · SEE YOU THERE.)
      ② Bebas Neue — 날짜(07.31 · 2027) · 영문 섹션 헤드라인(FORTUNE COOKIE · BUBBLE WRAP)
@@ -70,9 +70,9 @@
 /* =========================================================
    01. DESIGN TOKENS — v13 DIKO FILM · minimal colour editorial
    Ink #111111 · Warm Cream #F4F1EA + one accent per section
-   cover red #FF5A3C · invitation red-deep #B8331F · date red #FF5A3C
-   gallery cobalt #2B4BD8 · location lime #D9FF35 · gift red-deep #B8331F
-   fortune gold #E7B94E · bubble mint #A7C9B9 (ink only) · seeyou red #FF5A3C
+   cover red #FF5A3C · invitation red-deep #B8331F · gallery cobalt #2B4BD8
+   location lime #D9FF35 · gift red-deep #B8331F · fortune gold #E7B94E
+   bubble mint #A7C9B9 (ink only) · seeyou red #FF5A3C
 ========================================================= */
 :root{
   --ink:#111111;
@@ -144,7 +144,7 @@ p,h1,h2,h3,figure,dl,dd{margin:0}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
 /* section-local accent (focus ring colour before JS marks section) */
-#cover,#date,#seeyou{--accent:#ff5a3c}
+#cover,#seeyou{--accent:#ff5a3c}
 #invitation,#gift{--accent:#b8331f}
 #gallery{--accent:#2b4bd8}
 #location{--accent:#d9ff35}
@@ -1458,7 +1458,7 @@ html,body,*{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <body>
 
 <div class="progress" aria-hidden="true"></div>
-<div class="sec-index" id="secIndex" aria-hidden="true"><b id="secIndexNum">01 / 09</b><em id="secIndexName">COVER</em></div>
+<div class="sec-index" id="secIndex" aria-hidden="true"><b id="secIndexNum">01 / 08</b><em id="secIndexName">COVER</em></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <main class="inv" id="top">
@@ -1562,52 +1562,11 @@ html,body,*{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   </section>
 
   <!-- =========================================================
-       03 THE DATE — Ink · giant 07.31 · Vermilion accent
+       03 GALLERY — Cream · static 2×2 four cuts · Cobalt accent
   ========================================================= -->
-  <section class="screen date reveal" id="date" data-index="03" data-name="THE DATE" data-accent="#ff5a3c" aria-label="예식 날짜와 시간">
-    <div class="date-top">
-      <div class="eyebrow light">
-        <span>03 — THE DATE</span>
-        <span class="dday-chip" id="ddayChip">D-216</span>
-      </div>
-      <span class="sec-bar" aria-hidden="true"></span>
-    </div>
-
-    <div class="date-main">
-      <p class="date-year">2027 — SATURDAY · 12:30 PM</p>
-      <h2 class="date-num" aria-label="07.31">
-        <span class="dn dn-1"><span class="d07"><span class="dd">07</span></span><span class="dot" aria-hidden="true">.</span></span>
-        <span class="dn dn-2"><span class="d31"><span class="dd">31</span></span></span>
-      </h2>
-
-      <div class="date-bars">
-        <span>SATURDAY<br>12:30 PM</span>
-        <span>JULY 31<br>2027</span>
-        <span>APELGAMO<br>JAMSIL · SEOUL</span>
-      </div>
-
-      <p class="date-kr"><span class="nw">2027년 7월 31일 토요일</span> <span class="nw">오후 12시 30분</span></p>
-      <div class="date-cta rise" style="--d:.2s">
-        <button class="btn-cal" id="calBtn" type="button">＋ 캘린더에 저장</button>
-      </div>
-    </div>
-
-    <div class="date-bg" aria-hidden="true" data-scroll-x="26" data-scroll-y="22">31</div>
-
-    <span class="f-obj f-spark date-f1" data-scroll-y="-18" data-scroll-rot="24" style="--rot:6deg" aria-hidden="true">
-      <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 5C34.4 22.8 41.2 29.6 59 32C41.2 34.4 34.4 41.2 32 59C29.6 41.2 22.8 34.4 5 32C22.8 29.6 29.6 22.8 32 5Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
-    </span>
-    <span class="f-obj f-ring date-f2" data-scroll-y="-12" data-scroll-rot="-18" style="--rot:-8deg" aria-hidden="true">
-      <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="25" cy="35" r="14" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="39" cy="29" r="13" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M39 8l4.5 6.5L39 21l-4.5-6.5z" fill="currentColor"/></svg>
-    </span>
-  </section>
-
-  <!-- =========================================================
-       04 GALLERY — Cream · static 2×2 four cuts · Cobalt accent
-  ========================================================= -->
-  <section class="screen gallery reveal" id="gallery" data-index="04" data-name="GALLERY" data-accent="#2b4bd8" aria-label="웨딩 사진 갤러리">
+  <section class="screen gallery reveal" id="gallery" data-index="03" data-name="GALLERY" data-accent="#2b4bd8" aria-label="웨딩 사진 갤러리">
     <div class="eyebrow dark">
-      <span>04 — GALLERY</span>
+      <span>03 — GALLERY</span>
       <span>네 장면 · 2 × 2</span>
     </div>
     <span class="sec-bar" aria-hidden="true"></span>
@@ -1663,11 +1622,11 @@ html,body,*{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   </section>
 
   <!-- =========================================================
-       05 LOCATION — Ink grid · Lime accent only · 보영 님이 좋아한 고대비 카드 감성 유지
+       04 LOCATION — Ink grid · Lime accent only · 보영 님이 좋아한 고대비 카드 감성 유지
   ========================================================= -->
-  <section class="screen venue reveal" id="location" data-index="05" data-name="LOCATION" data-accent="#d9ff35" aria-label="오시는 길">
+  <section class="screen venue reveal" id="location" data-index="04" data-name="LOCATION" data-accent="#d9ff35" aria-label="오시는 길">
     <div class="eyebrow light">
-      <span>05 — LOCATION</span>
+      <span>04 — LOCATION</span>
       <span>오시는 길</span>
     </div>
     <span class="sec-bar sec-bar-lime" aria-hidden="true"></span>
@@ -1726,11 +1685,11 @@ html,body,*{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   </section>
 
   <!-- =========================================================
-       06 GIFT — Cream · accordions · red-deep accent
+       05 GIFT — Cream · accordions · red-deep accent
   ========================================================= -->
-  <section class="screen account reveal" id="gift" data-index="06" data-name="GIFT" data-accent="#b8331f" aria-label="마음 보낼 곳. 계좌 안내">
+  <section class="screen account reveal" id="gift" data-index="05" data-name="GIFT" data-accent="#b8331f" aria-label="마음 보낼 곳. 계좌 안내">
     <div class="eyebrow dark">
-      <span>06 — GIFT</span>
+      <span>05 — GIFT</span>
       <span>WITH LOVE</span>
     </div>
     <span class="sec-bar" aria-hidden="true"></span>
@@ -1901,11 +1860,11 @@ html,body,*{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   </section>
 
   <!-- =========================================================
-       07 FORTUNE COOKIE — Ink · real cutout cookie + DIKO orange-red sticker + sunburst + plain white slip
+       06 FORTUNE COOKIE — Ink · real cutout cookie + DIKO orange-red sticker + sunburst + plain white slip
   ========================================================= -->
-  <section class="screen fortune reveal" id="fortune" data-index="07" data-name="FORTUNE COOKIE" data-accent="#e7b94e" aria-label="포춘 쿠키">
+  <section class="screen fortune reveal" id="fortune" data-index="06" data-name="FORTUNE COOKIE" data-accent="#e7b94e" aria-label="포춘 쿠키">
     <div class="eyebrow light">
-      <span>07 — FORTUNE COOKIE</span>
+      <span>06 — FORTUNE COOKIE</span>
       <span>행운의 쿠키</span>
     </div>
     <span class="sec-bar sec-bar-gold" aria-hidden="true"></span>
@@ -1941,11 +1900,11 @@ html,body,*{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   </section>
 
   <!-- =========================================================
-       08 BUBBLE WRAP — real air-cap #A7C9B9 · min-size bubbles stay in place
+       07 BUBBLE WRAP — real air-cap #A7C9B9 · min-size bubbles stay in place
   ========================================================= -->
-  <section class="screen bubble-section reveal" id="bubble" data-index="08" data-name="BUBBLE WRAP" data-accent="#111111" aria-label="에어캡 터뜨리기">
+  <section class="screen bubble-section reveal" id="bubble" data-index="07" data-name="BUBBLE WRAP" data-accent="#111111" aria-label="에어캡 터뜨리기">
     <div class="eyebrow dark">
-      <span>08 — BUBBLE WRAP</span>
+      <span>07 — BUBBLE WRAP</span>
       <span>AIR CAP</span>
     </div>
     <span class="sec-bar" aria-hidden="true"></span>
@@ -1969,9 +1928,9 @@ html,body,*{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   </section>
 
   <!-- =========================================================
-       09 SEE YOU — Ink · SEE YOU THERE. · Vermilion accent
+       08 SEE YOU — Ink · SEE YOU THERE. · Vermilion accent
   ========================================================= -->
-  <section class="screen end reveal" id="seeyou" data-index="09" data-name="SEE YOU" data-accent="#ff5a3c" aria-label="마무리 인사">
+  <section class="screen end reveal" id="seeyou" data-index="08" data-name="SEE YOU" data-accent="#ff5a3c" aria-label="마무리 인사">
     <div class="end-band" aria-hidden="true">
       <div class="end-band-track" id="endBandTrack">
         <span>함께해 주셔서 고맙습니다 <svg class="ast ast-inline" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0.8L12.98 9.64L19.92 4.08L14.36 11.02L23.2 12L14.36 12.98L19.92 19.92L12.98 14.36L12 23.2L11.02 14.36L4.08 19.92L9.64 12.98L0.8 12L9.64 11.02L4.08 4.08L11.02 9.64Z" fill="currentColor"/></svg> 2027년 7월 31일 <svg class="ast ast-inline" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0.8L12.98 9.64L19.92 4.08L14.36 11.02L23.2 12L14.36 12.98L19.92 19.92L12.98 14.36L12 23.2L11.02 14.36L4.08 19.92L9.64 12.98L0.8 12L9.64 11.02L4.08 4.08L11.02 9.64Z" fill="currentColor"/></svg> 아펠가모 잠실 <svg class="ast ast-inline" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0.8L12.98 9.64L19.92 4.08L14.36 11.02L23.2 12L14.36 12.98L19.92 19.92L12.98 14.36L12 23.2L11.02 14.36L4.08 19.92L9.64 12.98L0.8 12L9.64 11.02L4.08 4.08L11.02 9.64Z" fill="currentColor"/></svg> 함께해 주셔서 고맙습니다 <svg class="ast ast-inline" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0.8L12.98 9.64L19.92 4.08L14.36 11.02L23.2 12L14.36 12.98L19.92 19.92L12.98 14.36L12 23.2L11.02 14.36L4.08 19.92L9.64 12.98L0.8 12L9.64 11.02L4.08 4.08L11.02 9.64Z" fill="currentColor"/></svg> 2027년 7월 31일 <svg class="ast ast-inline" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0.8L12.98 9.64L19.92 4.08L14.36 11.02L23.2 12L14.36 12.98L19.92 19.92L12.98 14.36L12 23.2L11.02 14.36L4.08 19.92L9.64 12.98L0.8 12L9.64 11.02L4.08 4.08L11.02 9.64Z" fill="currentColor"/></svg> 아펠가모 잠실 <svg class="ast ast-inline" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0.8L12.98 9.64L19.92 4.08L14.36 11.02L23.2 12L14.36 12.98L19.92 19.92L12.98 14.36L12 23.2L11.02 14.36L4.08 19.92L9.64 12.98L0.8 12L9.64 11.02L4.08 4.08L11.02 9.64Z" fill="currentColor"/></svg>&nbsp;</span>
@@ -1981,7 +1940,7 @@ html,body,*{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
     <div class="end-body">
       <div class="eyebrow light">
-        <span>09 — SEE YOU</span>
+        <span>08 — SEE YOU</span>
         <span>2027. 07. 31</span>
       </div>
       <span class="sec-bar" aria-hidden="true"></span>
@@ -2070,7 +2029,6 @@ html,body,*{-webkit-text-size-adjust:100%;text-size-adjust:100%}
         if (entry.isIntersecting) {
           entry.target.classList.add('show');
           io.unobserve(entry.target);
-          if (entry.target.id === 'date') startDdayCount();
         }
       });
     }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
@@ -3142,109 +3100,6 @@ html,body,*{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   }
 
   /* ---------------------------------------------------------
-     12. Add to calendar (.ics download — UTC times for 12:30 KST)
-  --------------------------------------------------------- */
-  function initCalendar(){
-    var btn = $('#calBtn');
-    if (!btn) return;
-    var original = btn.textContent;
-    btn.addEventListener('click', function(){
-      var now = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-      var lines = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'CALSCALE:GREGORIAN',
-        'PRODID:-//MINSEUNG x BOYOUNG Wedding//KO',
-        'BEGIN:VEVENT',
-        'UID:minseung-boyoung-20270731@invitation',
-        'DTSTAMP:' + now,
-        'DTSTART:20270731T033000Z',
-        'DTEND:20270731T053000Z',
-        'SUMMARY:MINSEUNG × BOYOUNG 결혼식',
-        'LOCATION:아펠가모 잠실 (서울 송파구 올림픽로35길 137 한국광고문화회관 2층)',
-        'DESCRIPTION:2027. 07. 31 (토) 12:30 PM · 아펠가모 잠실 2층',
-        'BEGIN:VALARM',
-        'TRIGGER:-P1D',
-        'ACTION:DISPLAY',
-        'DESCRIPTION:내일이 결혼식입니다',
-        'END:VALARM',
-        'END:VEVENT',
-        'END:VCALENDAR'
-      ];
-      try {
-        var blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
-        var url = URL.createObjectURL(blob);
-        var a = doc.createElement('a');
-        a.href = url;
-        a.download = 'MINSEUNG_BOYOUNG_20270731.ics';
-        doc.body.appendChild(a);
-        a.click();
-        doc.body.removeChild(a);
-        setTimeout(function(){ URL.revokeObjectURL(url); }, 2500);
-        btn.textContent = '✓ 캘린더 파일이 저장되었습니다';
-        showToast('캘린더 파일이 저장되었습니다');
-        burstFromEl(btn, 12);
-      } catch (e) {
-        btn.textContent = '캘린더 저장을 지원하지 않는 브라우저입니다';
-      }
-      setTimeout(function(){ btn.textContent = original; }, 2200);
-    });
-  }
-
-  /* ---------------------------------------------------------
-     13. D-day counter (KST calendar day difference) + once count-up
-  --------------------------------------------------------- */
-  var ddayDays = null, ddayDone = false;
-
-  function computeDday(){
-    var now = new Date();
-    var kst = new Date(now.getTime() + 9 * 3600 * 1000);
-    var today = Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate());
-    var target = Date.UTC(2027, 6, 31);
-    return Math.round((target - today) / 86400000);
-  }
-  function ddayText(days){
-    return days > 0 ? ('D-' + days) : (days === 0 ? 'D-DAY' : ('D+' + Math.abs(days)));
-  }
-
-  function initDday(){
-    var chip = $('#ddayChip');
-    if (!chip) return;
-    ddayDays = computeDday();
-    chip.textContent = ddayText(ddayDays);
-    setInterval(function(){
-      ddayDays = computeDday();
-      if (ddayDone) chip.textContent = ddayText(ddayDays);
-    }, 60000);
-  }
-
-  function startDdayCount(){
-    var chip = $('#ddayChip');
-    if (!chip || ddayDone) return;
-    ddayDone = true;
-    if (reduce || ddayDays === null || ddayDays <= 0 || !window.requestAnimationFrame) {
-      chip.textContent = ddayText(ddayDays);
-      return;
-    }
-    var target = ddayDays, dur = 900, t0 = null;
-    chip.classList.add('is-counting');
-    function step(ts){
-      if (t0 === null) t0 = ts;
-      var k = Math.min(1, (ts - t0) / dur);
-      var eased = 1 - Math.pow(1 - k, 3);
-      chip.textContent = 'D-' + Math.round(target * eased);
-      if (k < 1) {
-        window.requestAnimationFrame(step);
-      } else {
-        chip.textContent = ddayText(target);
-        chip.classList.remove('is-counting');
-        chip.classList.add('is-final');
-      }
-    }
-    window.requestAnimationFrame(step);
-  }
-
-  /* ---------------------------------------------------------
      14. BGM — self-contained WebAudio soft loop
   --------------------------------------------------------- */
   function initBgm(){
@@ -3422,8 +3277,6 @@ html,body,*{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   safe(initEasterEgg);
   safe(initAccount);
   safe(initCopy);
-  safe(initCalendar);
-  safe(initDday);
   safe(initBgm);
   safe(initKakaoShare);
 })();
