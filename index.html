@@ -3347,8 +3347,8 @@ html.fine .hero-marquee.is-grabbing{cursor:grabbing}
   --------------------------------------------------------- */
   const KAKAO_JS_KEY = "f1f4e83e8881a056962d0ae4777c02b9"; // ← 카카오 JavaScript 키 (developers.kakao.com > 내 애플리케이션 > JavaScript 키)
   const PAGE_URL = "https://xvoi.github.io/wedding-invitation-2027/";
-  const OG_IMAGE_URL = PAGE_URL + "og-image.jpg";
-  const KAKAO_MAP_URL = "https://map.naver.com/p/search/아펠가모%20잠실";
+  const OG_IMAGE_URL = PAGE_URL + "og-image.jpg?v=2";
+  const KAKAO_MAP_URL = PAGE_URL + "#location";
 
   function initKakaoShare(){
     var btn = $('#kakaoShare');
@@ -3378,6 +3378,8 @@ html.fine .hero-marquee.is-grabbing{cursor:grabbing}
             title: '민승 ♥ 보영 결혼합니다',
             description: '2027년 7월 31일 토요일 오후 12시 30분\n아펠가모 잠실 (한국광고문화회관 2층)',
             imageUrl: OG_IMAGE_URL,
+            imageWidth: 1200,
+            imageHeight: 630,
             link: { mobileWebUrl: PAGE_URL, webUrl: PAGE_URL }
           },
           buttons: [
