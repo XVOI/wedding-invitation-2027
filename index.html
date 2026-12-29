@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="민승 ♥ 보영 결혼합니다">
 <meta property="og:title" content="민승 ♥ 보영 결혼합니다">
 <meta property="og:description" content="2027년 7월 31일 토요일 오후 12시 30분 · 아펠가모 잠실">
-<meta property="og:image" content="https://xvoi.github.io/wedding-invitation-2027/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://xvoi.github.io/wedding-invitation-2027/og-image-feed.jpg?v=5">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="1000">
 <meta property="og:url" content="https://xvoi.github.io/wedding-invitation-2027/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="민승 ♥ 보영 결혼합니다">
 <meta name="twitter:description" content="2027년 7월 31일 토요일 오후 12시 30분 · 아펠가모 잠실">
-<meta name="twitter:image" content="https://xvoi.github.io/wedding-invitation-2027/og-image.jpg">
+<meta name="twitter:image" content="https://xvoi.github.io/wedding-invitation-2027/og-image-feed.jpg?v=5">
 
 <!--
   모바일 청첩장 v18 — 영문 4종 WOFF2 내장(오프라인/인앱 100%) · 한글 Pretendard Variable 복원 · 3:4 COVER 영상 + 멀티스톱 그라데이션
@@ -522,276 +522,295 @@ html.fine .hero-marquee.is-grabbing{cursor:grabbing}
 }
 .js .inv-letter .ir{opacity:0;transform:translateY(16px);transition:opacity .7s ease var(--d,.05s),transform .85s cubic-bezier(.16,.84,.24,1) var(--d,.05s)}
 .js .inv-letter.show .ir{opacity:1;transform:none}
-/* --- v18r2 family lineage — V18r2 4열 정밀 그리드 가족 계보 아트 오브제 (박스·카드·그림자·네온 없음, 스크롤 드라이브 --p) --- */
+/* --- v18r2 family lineage — V18r2 패밀리 티켓 오브제 (네오브루탈 키치 에디토리얼 · 스크롤 자기 스냅 · 조용한 라벨 정착 · 뎁스 패럴랙스 · 탭 3D 플립) --- */
 .inv-lineage{
-  --p:1;
-  --s1:clamp(0,calc(var(--p)/.25),1);
-  --s2:clamp(0,calc((var(--p) - .25)/.30),1);
-  --s3:clamp(0,calc((var(--p) - .55)/.25),1);
-  --s4:clamp(0,calc((var(--p) - .80)/.20),1);
-  --sd:clamp(0,calc((var(--p) - .255)/.04),1);
-  --se:clamp(0,calc((var(--s2) - .32) * 8),1);
-  --sr:clamp(0,calc((var(--p) - .55)/.08),1);
-  --s4on:clamp(0,calc((var(--p) - .80) * 1000),1);
+  --t:1;--p:1;--q:0;
+  --lt-paper:#F4F1EA;--lt-ink:#0D0D0D;--lt-red:#D93829;--lt-mustard:#E5B84B;
+  --cut:54px;
   position:relative;
-  margin:40px 0 8px;
-  padding:0;
-  background:#F4F1EA;
+  margin:30px 0 10px;
+  padding:14px 3px 12px;
   font-family:var(--kr);
-  color:#111111;
+  color:var(--lt-ink);
+  -webkit-tap-highlight-color:transparent;
 }
-.inv-lineage.is-armed{--p:0}
 .inv-lineage *{box-sizing:border-box}
-/* 상·하 인덱스 룰 — FAMILY 마이크로 라벨 · 가운데/가장자리에서 scaleX 확장 + 딥레드 크롭 마크 */
-.inv-lineage .lin-rule{
-  position:relative;
-  display:flex;align-items:center;gap:10px;
-  height:12px;width:100%;
-  --cm:-4px;
-}
-.inv-lineage .lin-rule::before,
-.inv-lineage .lin-rule::after{
-  content:"";position:absolute;width:5px;height:5px;
-  border:0 solid #B8331F;
-  pointer-events:none;opacity:1;
+.inv-lineage.is-armed{--t:0;--p:0;--q:0}
+
+/* ── 카드스톡 티켓 섀시: 마이크로그리드 + 그레인, 하드 오프셋 섀도 ── */
+.inv-lineage .lin-ticket{
+  position:relative;display:block;width:100%;margin:0;
+  background:var(--lt-paper);
+  border:2px solid var(--lt-ink);
+  border-radius:14px;
+  box-shadow:4px 4px 0 var(--lt-ink);
+  -webkit-perspective:1100px;perspective:1100px;
+  outline:none;cursor:pointer;
+  -webkit-user-select:none;user-select:none;
+  opacity:calc((var(--t) - .04) * 2.4);
+  transform:translateY(calc((1 - var(--t)) * 14px));
+  transition:box-shadow .18s ease;
   will-change:transform,opacity;
 }
-.inv-lineage .lin-rule-top::before{left:0;top:-3px;border-left-width:1.5px;border-top-width:1.5px;transform-origin:left top}
-.inv-lineage .lin-rule-top::after{right:0;top:-3px;border-right-width:1.5px;border-top-width:1.5px;transform-origin:right top}
-.inv-lineage .lin-rule-bottom{--cm:4px}
-.inv-lineage .lin-rule-bottom::before{left:0;bottom:-3px;border-left-width:1.5px;border-bottom-width:1.5px;transform-origin:left bottom}
-.inv-lineage .lin-rule-bottom::after{right:0;bottom:-3px;border-right-width:1.5px;border-bottom-width:1.5px;transform-origin:right bottom}
-.inv-lineage.is-armed .lin-rule::before,
-.inv-lineage.is-armed .lin-rule::after{
-  opacity:var(--s1);
-  transform:translateY(calc((1 - var(--s1)) * var(--cm))) scale(calc(.35 + var(--s1) * .65));
+.inv-lineage .lin-ticket:active{
+  transform:translateY(calc((1 - var(--t)) * 14px)) scale(.988);
+  box-shadow:2px 2px 0 var(--lt-ink);
 }
-.inv-lineage .lin-rule-line{
-  display:block;flex:1 1 auto;height:1px;
-  background:rgba(17,17,17,.28);
-  transform-origin:center center;
-  will-change:transform;
+.inv-lineage .lin-ticket:focus-visible{outline:2.5px solid var(--lt-ink);outline-offset:5px}
+.inv-lineage .lin-ticket::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:11px;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(0deg,rgba(13,13,13,.055) 0 1px,transparent 1px 12px),
+    repeating-linear-gradient(90deg,rgba(13,13,13,.055) 0 1px,transparent 1px 12px);
+  background-size:120px 120px,auto,auto;
+  opacity:.42;
 }
-.inv-lineage .lin-rule-l{transform-origin:right center}
-.inv-lineage .lin-rule-r{transform-origin:left center}
-.inv-lineage .lin-rule-label{
-  flex:none;
-  font-family:var(--latin);font-weight:900;font-size:9.5px;line-height:1;
-  letter-spacing:.34em;padding-left:.34em;
-  text-transform:uppercase;color:#111111;white-space:nowrap;
-}
-.inv-lineage.is-armed .lin-rule-line{transform:scaleX(var(--s1))}
-.inv-lineage.is-armed .lin-rule-label{opacity:var(--s1)}
-/* 공유 4열 그리드 — 부모 · 레일 · 관계 · 자녀 (두 행이 같은 트랙을 공유) */
-.inv-lineage .lin-grid{
-  display:grid;
-  grid-template-columns:max-content minmax(24px,1fr) max-content max-content;
-  column-gap:clamp(8px,2.4vw,12px);
-  row-gap:0;
-  align-items:center;
-  width:100%;
-  padding-top:22px;
-}
-.inv-lineage .lin-row{display:contents}
-.inv-lineage .lin-row-groom > *{grid-row:1}
-.inv-lineage .lin-bridge{grid-row:2;grid-column:2}
-.inv-lineage .lin-row-bride > *{grid-row:3}
-/* Col 1 — 부모 성함 (crisp ink, keep-all) */
-.inv-lineage .lin-parents{
-  grid-column:1;
-  position:relative;
-  display:flex;align-items:center;
-  min-width:0;
-  font-weight:700;font-size:clamp(14px,3.7vw,14.5px);
-  letter-spacing:-.02em;line-height:1.2;
-  white-space:nowrap;word-break:keep-all;
-  color:#111111;
-  will-change:transform,opacity;
-}
-.inv-lineage .lin-pname{display:inline-flex;align-items:baseline;gap:.4em;white-space:nowrap;word-break:keep-all}
-.inv-lineage .lin-pname i{font-style:normal;font-weight:900;font-size:.9em;color:#B8331F}
-.inv-lineage .lin-ptag{
-  position:absolute;left:0;bottom:100%;margin-bottom:7px;
-  display:inline-flex;align-items:center;gap:5px;
-  font-family:var(--latin);font-weight:900;font-size:9px;line-height:1;
-  letter-spacing:.28em;text-transform:uppercase;
-  color:#B8331F;white-space:nowrap;
-}
-.inv-lineage .lin-ptag::before{
-  content:"";flex:none;width:4px;height:4px;border-radius:50%;background:#B8331F;
-}
-.inv-lineage.is-armed .lin-row-groom .lin-parents{
-  opacity:var(--s1);
-  transform:translateX(calc((1 - var(--s1)) * -12px));
-}
-.inv-lineage.is-armed .lin-row-bride .lin-parents{
-  opacity:var(--s1);
-  transform:translateX(calc((1 - var(--s1)) * 12px));
-}
-/* Col 2 — 1px 잉크 헤어라인 레일 + 6px 딥레드 리딩 도트 + 트레일링 에코 도트/고스트 대시 */
-.inv-lineage .lin-rail{
-  grid-column:2;
-  position:relative;
-  align-self:center;
-  height:14px;width:100%;min-width:24px;
+
+/* ── 인쇄 장식: 황동 리벳 · 천공선 · 사이드 노치 · 펀치홀 · 힌트 배지 ── */
+.inv-lineage .lin-rivet{
+  position:absolute;z-index:5;top:10px;width:13px;height:13px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#FBEBB7 0 20%,var(--lt-mustard) 21% 60%,#A87B22 61% 100%);
+  border:1.5px solid var(--lt-ink);
+  box-shadow:1.5px 1.5px 0 var(--lt-ink);
   pointer-events:none;
 }
-.inv-lineage .lin-rail-base,
-.inv-lineage .lin-rail-fill{
-  position:absolute;left:0;right:0;top:50%;height:1px;margin-top:-.5px;
-  transform-origin:left center;
+.inv-lineage .lin-rivet::after{
+  content:"";position:absolute;left:50%;top:50%;width:3.5px;height:3.5px;margin:-1.75px 0 0 -1.75px;
+  border-radius:50%;background:var(--lt-ink);
+}
+.inv-lineage .lin-rivet-l{left:8px}
+.inv-lineage .lin-rivet-r{right:8px}
+.inv-lineage .lin-perf{
+  position:absolute;z-index:3;left:13px;right:13px;height:2px;border:0;
+  background:repeating-linear-gradient(90deg,var(--lt-ink) 0 6px,transparent 6px 11px);
+  pointer-events:none;
+}
+.inv-lineage .lin-perf-top{top:var(--cut)}
+.inv-lineage .lin-notch{
+  position:absolute;z-index:6;top:var(--cut);width:14px;height:14px;margin-top:-7px;
+  border-radius:50%;background:var(--lt-paper);border:2px solid var(--lt-ink);
+  pointer-events:none;
+}
+.inv-lineage .lin-notch-l{left:-8px}
+.inv-lineage .lin-notch-r{right:-8px}
+.inv-lineage .lin-punch{
+  position:absolute;z-index:5;left:10px;bottom:10px;width:12px;height:12px;border-radius:50%;
+  background:var(--lt-paper);border:1.5px solid var(--lt-ink);pointer-events:none;
+}
+.inv-lineage .lin-hint{
+  position:absolute;z-index:7;top:-13px;right:14px;
+  display:inline-flex;align-items:center;gap:4px;
+  padding:4px 8px 4px 9px;border-radius:999px;
+  background:var(--lt-red);color:#F4F1EA;
+  border:1.5px solid var(--lt-ink);box-shadow:2px 2px 0 var(--lt-ink);
+  font-family:var(--latin);font-weight:900;font-size:8.5px;line-height:1;letter-spacing:.13em;
+  white-space:nowrap;transform:rotate(2deg);pointer-events:none;
+}
+.inv-lineage.is-armed.is-locked .lin-hint{animation:linHintBob 2.8s ease-in-out infinite}
+
+/* ── 3D 플립 스테이지(앞면 ↔ 뒷면) ── */
+.inv-lineage .lin-flip{
+  position:relative;z-index:1;
+  display:grid;
+  -webkit-transform-style:preserve-3d;transform-style:preserve-3d;
+  transition:transform .72s cubic-bezier(.22,.8,.26,1);
   will-change:transform;
 }
-.inv-lineage .lin-rail-base{background:rgba(17,17,17,.18)}
-.inv-lineage .lin-rail-fill{background:#111111}
-.inv-lineage.is-armed .lin-rail-base{transform:scaleX(var(--s1))}
-.inv-lineage.is-armed .lin-rail-fill{transform:scaleX(var(--s2))}
-.inv-lineage .lin-dot-wrap{
-  position:absolute;left:0;top:0;width:100%;height:100%;
-  pointer-events:none;will-change:transform;
+.inv-lineage .lin-ticket.is-flipped .lin-flip{-webkit-transform:rotateY(180deg);transform:rotateY(180deg)}
+.inv-lineage .lin-face{
+  grid-area:1/1;min-width:0;
+  display:flex;flex-direction:column;
+  padding:13px 26px 15px;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;
 }
-.inv-lineage.is-armed .lin-dot-wrap{transform:translateX(calc((var(--s2) - 1) * 100%))}
-.inv-lineage .lin-dot{
-  position:absolute;left:100%;top:50%;
-  width:6px;height:6px;margin:-3px 0 0 -3px;
-  border-radius:50%;background:#B8331F;
-  will-change:opacity;
+.inv-lineage .lin-face-back{-webkit-transform:rotateY(180deg);transform:rotateY(180deg)}
+.inv-lineage .lin-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:8px;
+  height:39px;min-height:39px;
 }
-.inv-lineage.is-armed .lin-dot{opacity:var(--sd)}
-.inv-lineage .lin-echo,
-.inv-lineage .lin-ghost{
-  position:absolute;left:100%;top:50%;border-radius:50%;background:#B8331F;
-  pointer-events:none;opacity:0;will-change:transform,opacity;
+.inv-lineage .lin-head-l{display:inline-flex;align-items:center;gap:6px;min-width:0;padding-top:1px}
+.inv-lineage .lin-mark{flex:none;width:8px;height:8px;background:var(--lt-red);transform:rotate(45deg)}
+.inv-lineage .lin-head-label{
+  font-family:var(--latin);font-weight:900;font-size:12px;line-height:1;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--lt-ink);white-space:nowrap;
 }
-.inv-lineage .lin-echo1{width:4px;height:4px;margin:-2px 0 0 calc(-2px - 10%)}
-.inv-lineage .lin-echo2{width:3px;height:3px;margin:-1.5px 0 0 calc(-1.5px - 17%)}
-.inv-lineage .lin-ghost{width:8%;height:1.5px;margin:-.75px 0 0 -32%;border-radius:1px}
-.inv-lineage.is-armed .lin-echo1{opacity:calc(var(--se) * (1 - var(--s3)) * .6);transform:scale(calc(.6 + var(--s2) * .4))}
-.inv-lineage.is-armed .lin-echo2{opacity:calc(var(--se) * (1 - var(--s3)) * .38);transform:scale(calc(.6 + var(--s2) * .4))}
-.inv-lineage.is-armed .lin-ghost{opacity:calc(var(--se) * (1 - var(--s3)) * .26)}
-/* Col 3 — 관계 (deep red, bold 13–14px, min-width 38px) */
-.inv-lineage .lin-rel{
-  grid-column:3;
-  min-width:38px;
-  font-weight:900;font-size:clamp(13px,3.4vw,14px);
-  letter-spacing:.01em;line-height:1.2;
-  color:#B8331F;white-space:nowrap;
-  will-change:transform,opacity;
+.inv-lineage .lin-index{
+  font-family:var(--bebas);font-weight:400;font-size:13px;line-height:1;
+  letter-spacing:.14em;color:var(--lt-ink);white-space:nowrap;
 }
-/* Col 4 — 자녀 성함 (heavy display / Pretendard 900, crisp ink) + 딥레드 스와이프 언더라인 */
+
+/* ── GROOM / BRIDE 티켓 카드: 스크롤 자기 스냅(기울기 → 0deg) ── */
+.inv-lineage .lin-cards{margin-top:8px;display:flex;flex-direction:column;gap:9px}
+.inv-lineage .lin-divider{
+  display:block;height:2px;margin:0 1px;
+  background:repeating-linear-gradient(90deg,var(--lt-ink) 0 4px,transparent 4px 9px);
+  opacity:.45;
+}
+.inv-lineage .lin-card{
+  position:relative;
+  display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;
+  column-gap:clamp(4px,2vw,8px);row-gap:5px;
+  padding:9px 11px 10px;
+  background:var(--lt-paper);
+  border:1.5px solid var(--lt-ink);
+  border-radius:8px;
+  box-shadow:3px 3px 0 var(--lt-ink);
+  transform-origin:50% 50%;
+  will-change:transform;
+}
+.inv-lineage .lin-row-groom{transform:translateX(calc((1 - var(--p)) * -10px)) rotate(calc((1 - var(--p)) * -3.5deg))}
+.inv-lineage .lin-row-bride{transform:translateX(calc((1 - var(--p)) * 10px)) rotate(calc((1 - var(--p)) * 3.5deg))}
+.inv-lineage .lin-ptag{
+  grid-column:1 / -1;grid-row:1;justify-self:start;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--lt-ink);color:var(--lt-paper);
+  font-family:var(--latin);font-weight:900;font-size:8.5px;line-height:1;
+  letter-spacing:.18em;padding:4px 6px 4px 7px;border-radius:2px;
+  text-transform:uppercase;white-space:nowrap;
+}
+.inv-lineage .lin-parents{
+  grid-column:1;grid-row:2;
+  display:inline-flex;align-items:baseline;gap:.28em;min-width:0;
+  font-weight:850;font-size:clamp(16.5px,4.3vw,18px);
+  letter-spacing:-.04em;line-height:1.15;
+  white-space:nowrap;color:var(--lt-ink);
+  word-break:keep-all;
+  transform:translateY(calc(var(--q) * -6px));
+  will-change:transform;
+}
+.inv-lineage .lin-parents i{font-style:normal;font-weight:600;color:#7A756A}
+.inv-lineage .lin-hero{
+  grid-column:2;grid-row:2;justify-self:end;
+  display:inline-flex;align-items:center;gap:clamp(4px,1.6vw,6px);
+  min-width:0;
+  transform:translateY(calc(var(--q) * 6px));
+  will-change:transform;
+}
 .inv-lineage .lin-child{
-  grid-column:4;
-  position:relative;
+  position:relative;display:inline-block;
   font-family:var(--display);font-weight:900;
-  font-size:clamp(26px,7.6vw,31px);
-  letter-spacing:-.05em;line-height:1;color:#111111;white-space:nowrap;
-  padding-bottom:.14em;
+  font-size:clamp(20px,5.6vw,23px);
+  letter-spacing:-.055em;line-height:1;color:var(--lt-ink);
+  white-space:nowrap;
+  padding-bottom:5px;
+}
+.inv-lineage .lin-child::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:1px;
+  background:var(--lt-red);
+}
+
+/* ── 조용한 관계 라벨: 크림슨 스탬프 폐기 — 1px 아웃라인 미니 태그, 잠금 임계에서 조용히 자리 잡음(.96 → 1) ── */
+.inv-lineage .lin-rel{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:transparent;color:#555555;
+  border:1px solid rgba(13,13,13,.32);
+  box-shadow:none;
+  font-family:var(--kr);font-weight:600;font-size:clamp(10.5px,2.9vw,11.5px);
+  line-height:1;letter-spacing:.02em;
+  padding:.32em .46em .34em;border-radius:3px;
+  white-space:nowrap;
+  transform-origin:50% 50%;
   will-change:transform,opacity;
 }
-.inv-lineage .lin-cline{
-  position:absolute;left:0;right:0;bottom:0;height:2px;
-  background:#B8331F;transform-origin:left center;
-  pointer-events:none;will-change:transform;
+.inv-lineage .lin-row-groom .lin-rel,
+.inv-lineage .lin-row-bride .lin-rel{opacity:1;transform:none}
+.inv-lineage.is-armed .lin-row-groom .lin-rel,
+.inv-lineage.is-armed .lin-row-bride .lin-rel{opacity:0;transform:scale(.96)}
+.inv-lineage.is-armed.is-locked .lin-row-groom .lin-rel,
+.inv-lineage.is-armed.is-locked .lin-row-bride .lin-rel{animation:linRelSettle .46s cubic-bezier(.22,.8,.3,1) both}
+@keyframes linRelSettle{
+  0%{opacity:0;transform:scale(.96)}
+  100%{opacity:1;transform:scale(1)}
 }
-.inv-lineage.is-armed .lin-cline{transform:scaleX(var(--s3))}
-.inv-lineage.is-armed .lin-rel,
-.inv-lineage.is-armed .lin-child{
-  opacity:var(--s3);
-  transform:translateY(calc((1 - var(--s3)) * 8px));
+@keyframes linHintBob{
+  0%,100%{transform:rotate(2deg) translateY(0)}
+  50%{transform:rotate(2deg) translateY(-2px)}
 }
-/* 가운데 수직 브리지 1px + 크로스헤어 서클 엠블럼 + 원샷 잉크링 펄스 */
-.inv-lineage .lin-bridge{
-  position:relative;
-  display:flex;align-items:center;justify-content:center;
-  height:44px;width:100%;
-  color:#111111;pointer-events:none;
+
+/* ── 하단 태그 · 바코드 · 시리얼 (앞면) ── */
+.inv-lineage .lin-foot{margin-top:12px}
+.inv-lineage .lin-perf-foot{
+  display:block;height:2px;margin:0 1px;
+  background:repeating-linear-gradient(90deg,var(--lt-ink) 0 5px,transparent 5px 10px);
+  opacity:.6;
 }
-.inv-lineage .lin-bridge-line{
-  position:absolute;left:50%;top:-14px;bottom:-14px;width:1px;margin-left:-.5px;
-  background:rgba(17,17,17,.28);
-  transform-origin:center center;will-change:transform;z-index:0;
+.inv-lineage .lin-tag{margin:11px 0 0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px}
+.inv-lineage .lin-tag-en{
+  display:inline-flex;align-items:center;gap:7px;
+  font-family:var(--latin);font-weight:900;font-size:9.5px;line-height:1;
+  letter-spacing:.24em;padding-left:.24em;text-transform:uppercase;color:var(--lt-ink);white-space:nowrap;
 }
-.inv-lineage .lin-emblem{
-  position:relative;z-index:1;
-  display:flex;align-items:center;justify-content:center;
-  width:32px;height:32px;
+.inv-lineage .lin-tag-en::before,.inv-lineage .lin-tag-en::after{
+  content:"";flex:none;width:5px;height:5px;background:var(--lt-mustard);transform:rotate(45deg);
 }
-.inv-lineage .lin-ring{
-  position:absolute;left:50%;top:50%;width:32px;height:32px;margin:-16px 0 0 -16px;
-  border-radius:50%;border:1px solid #B8331F;background:#F4F1EA;
-  will-change:transform,opacity;
+.inv-lineage .lin-tag-ko{
+  font-family:var(--kr);font-weight:800;font-size:11.5px;line-height:1;
+  letter-spacing:-.01em;color:rgba(13,13,13,.72);white-space:nowrap;
 }
-.inv-lineage .lin-ring::before,
-.inv-lineage .lin-ring::after{
-  content:"";position:absolute;pointer-events:none;
+.inv-lineage .lin-foot-row{
+  margin-top:11px;display:flex;align-items:center;justify-content:space-between;gap:10px;
 }
-.inv-lineage .lin-ring::before{
-  left:50%;top:-6px;bottom:-6px;width:1px;margin-left:-.5px;
-  background:linear-gradient(to bottom,#B8331F 0 4px,transparent 4px calc(100% - 4px),#B8331F calc(100% - 4px) 100%);
+.inv-lineage .lin-barcode{
+  display:block;flex:none;height:16px;width:86px;
+  background:repeating-linear-gradient(90deg,var(--lt-ink) 0 2px,transparent 2px 4px,var(--lt-ink) 4px 5px,transparent 5px 8px,var(--lt-ink) 8px 11px,transparent 11px 12px);
+  opacity:.92;
 }
-.inv-lineage .lin-ring::after{
-  top:50%;left:-6px;right:-6px;height:1px;margin-top:-.5px;
-  background:linear-gradient(to right,#B8331F 0 4px,transparent 4px calc(100% - 4px),#B8331F calc(100% - 4px) 100%);
+.inv-lineage .lin-serial{
+  font-family:var(--bebas);font-weight:400;font-size:13px;line-height:1;
+  letter-spacing:.16em;color:var(--lt-ink);white-space:nowrap;
 }
-.inv-lineage .lin-pulse{
-  position:absolute;left:50%;top:50%;width:32px;height:32px;margin:-16px 0 0 -16px;
-  border-radius:50%;border:1px solid #111111;
-  opacity:0;pointer-events:none;will-change:transform,opacity;
+
+/* ── 뒷면(keepsake) ── */
+.inv-lineage .lin-back-body{
+  flex:1;margin-top:8px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:12px;
 }
-.inv-lineage.is-armed .lin-pulse{
-  opacity:calc(var(--s4on) * (1 - var(--s4)) * .55);
-  transform:scale(calc(.9 + var(--s4) * .65));
+.inv-lineage .lin-bdate{display:flex;flex-direction:column;gap:5px}
+.inv-lineage .lin-bdate-en{
+  font-family:var(--bebas);font-weight:400;font-size:clamp(22px,6.3vw,27px);
+  line-height:.9;letter-spacing:.05em;color:var(--lt-ink);white-space:nowrap;
 }
-.inv-lineage .lin-x{
-  position:relative;z-index:2;
-  display:flex;align-items:center;justify-content:center;
-  width:17px;height:17px;
-  color:#111111;
-  transform:rotate(135deg);
-  will-change:transform,opacity;
+.inv-lineage .lin-bdate-en i{font-style:normal;color:var(--lt-red)}
+.inv-lineage .lin-bdate-ko{
+  font-family:var(--kr);font-weight:800;font-size:12px;line-height:1.2;
+  letter-spacing:-.01em;color:var(--lt-ink);white-space:nowrap;
 }
-.inv-lineage .lin-x svg{display:block;width:11px;height:11px;overflow:visible}
-.inv-lineage.is-armed .lin-bridge-line{transform:scaleY(var(--s3))}
-.inv-lineage.is-armed .lin-ring{
-  opacity:var(--sr);
-  transform:scale(var(--s3));
+.inv-lineage .lin-bnames{
+  display:flex;flex-direction:column;gap:7px;
+  padding:10px 0;
+  border-top:2px dashed var(--lt-ink);border-bottom:2px dashed var(--lt-ink);
 }
-.inv-lineage.is-armed .lin-x{
-  opacity:var(--s3);
-  transform:rotate(calc(var(--s3) * 135deg));
+.inv-lineage .lin-bnames p{
+  margin:0;font-family:var(--kr);font-weight:700;font-size:clamp(12px,3.6vw,13.5px);
+  line-height:1.35;letter-spacing:-.03em;color:var(--lt-ink);white-space:nowrap;
 }
-/* 하단 룰 + 딥레드 도트 플랭크 잉크 스탬프 마이크로 캡션 */
-.inv-lineage .lin-rule-bottom{margin-top:16px}
-.inv-lineage .lin-stamp{
-  margin:14px 0 0;
-  display:flex;align-items:center;justify-content:center;gap:9px;
-  text-align:center;
-  font-family:var(--latin);font-weight:900;font-size:9px;line-height:1;
-  letter-spacing:.3em;padding-left:.3em;
-  text-transform:uppercase;color:#111111;white-space:nowrap;
-  will-change:transform,opacity;
+.inv-lineage .lin-bnames b{font-weight:900}
+.inv-lineage .lin-back-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.inv-lineage .lin-seal{
+  flex:none;width:46px;height:46px;border-radius:50%;
+  background:var(--lt-mustard);border:1.5px solid var(--lt-ink);box-shadow:2px 2px 0 var(--lt-ink);
+  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  font-family:var(--bebas);font-weight:400;font-size:11px;line-height:.95;letter-spacing:.08em;
+  color:var(--lt-ink);transform:rotate(-8deg);
 }
-.inv-lineage .lin-stamp::before,
-.inv-lineage .lin-stamp::after{
-  content:"";flex:none;width:4px;height:4px;border-radius:50%;background:#B8331F;
-  transform:scale(var(--s4));will-change:transform;
+.inv-lineage .lin-seal svg{width:11px;height:11px;display:block;color:var(--lt-ink)}
+.inv-lineage .lin-back-hint{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:5px 9px;border-radius:999px;
+  border:1.5px solid var(--lt-ink);background:var(--lt-paper);box-shadow:2px 2px 0 var(--lt-ink);
+  font-family:var(--kr);font-weight:800;font-size:10.5px;line-height:1;letter-spacing:-.01em;
+  color:var(--lt-ink);white-space:nowrap;
 }
-.inv-lineage.is-armed .lin-stamp{
-  opacity:var(--s4);
-  transform:translateY(calc((1 - var(--s4)) * 5px));
-}
+.inv-lineage .lin-barcode-back{width:100%;height:7px;opacity:.85}
+
 @media(prefers-reduced-motion:reduce){
-  .inv-lineage{--p:1!important}
-  .inv-lineage .lin-parents,.inv-lineage .lin-rule-label,.inv-lineage .lin-rel,
-  .inv-lineage .lin-child,.inv-lineage .lin-stamp,.inv-lineage .lin-dot{
-    opacity:1!important;transform:none!important;
-  }
-  .inv-lineage .lin-rule-line,.inv-lineage .lin-rail-base,.inv-lineage .lin-rail-fill,
-  .inv-lineage .lin-bridge-line,.inv-lineage .lin-dot-wrap,.inv-lineage .lin-cline,
-  .inv-lineage .lin-ring,.inv-lineage .lin-rule::before,.inv-lineage .lin-rule::after{transform:none!important}
-  .inv-lineage .lin-ring{opacity:1!important}
-  .inv-lineage .lin-x{opacity:1!important;transform:rotate(135deg)!important}
-  .inv-lineage .lin-echo,.inv-lineage .lin-ghost,.inv-lineage .lin-pulse{opacity:0!important;transform:none!important}
+  .inv-lineage{--t:1!important;--p:1!important;--q:0!important}
+  .inv-lineage *,.inv-lineage *::before,.inv-lineage *::after{transition:none!important;animation:none!important}
+  .inv-lineage .lin-ticket{opacity:1!important;transform:none!important}
+  .inv-lineage .lin-card,.inv-lineage .lin-parents,.inv-lineage .lin-hero{transform:none!important}
+  .inv-lineage .lin-row-groom .lin-rel,
+  .inv-lineage .lin-row-bride .lin-rel{opacity:1!important;transform:none!important}
 }
 
 /* =========================================================
@@ -1019,39 +1038,7 @@ html.fine .hero-marquee.is-grabbing{cursor:grabbing}
   background:var(--cream);color:var(--ink);border-radius:4px;
   font-family:var(--kr);font-weight:900;font-size:16px;letter-spacing:-.01em;line-height:1.15;
 }
-/* 한 줄 에디토리얼 디데이 — D-214 · 04 : 21 : 09 (Bebas Neue tabular) */
-.v-dday{
-  display:grid;grid-template-columns:auto auto auto auto auto auto auto;
-  justify-content:start;align-items:baseline;row-gap:4px;
-  column-gap:clamp(6px,2vw,10px);
-  width:max-content;max-width:100%;
-  margin-top:16px;
-  font-family:var(--bebas);font-weight:400;
-  font-size:clamp(30px,9.4vw,38px);line-height:.86;letter-spacing:.05em;
-  font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;
-  color:var(--cream);white-space:nowrap;
-}
-.v-dday > *{grid-row:1}
-.v-dday-d{grid-column:1;color:var(--lime)}
-.v-dday-dot{grid-column:2;color:rgba(244,241,234,.42)}
-#vDdayH{grid-column:3}
-.v-dday-c{color:rgba(244,241,234,.42)}
-.v-dday-c1{grid-column:4}
-#vDdayM{grid-column:5}
-.v-dday-c2{grid-column:6}
-#vDdayS{grid-column:7}
-.v-dday-cap{
-  grid-row:2;font-family:var(--display);font-weight:400;
-  font-size:clamp(8px,2.1vw,9.5px);line-height:1;letter-spacing:.18em;
-  color:rgba(244,241,234,.5);
-}
-.v-dday-cap-d{grid-column:1}
-.v-dday-cap-h{grid-column:3}
-.v-dday-cap-m{grid-column:5}
-.v-dday-cap-s{grid-column:7}
-.v-dday.is-past{grid-template-columns:auto}
-.v-dday.is-past > *:not(.v-dday-d){display:none}
-.v-list{margin:20px 0 0}
+.v-list{margin:16px 0 0}
 .v-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:13px 0;border-top:2px solid rgba(244,241,234,.42)}
 .v-row:last-child{border-bottom:2px solid rgba(244,241,234,.42)}
 .v-row dt{flex:none;padding-top:3px;font-family:var(--kr);font-weight:900;font-size:13.5px;letter-spacing:-.01em;line-height:1.4;color:var(--lime)}
@@ -1887,55 +1874,89 @@ html,body,*{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <p class="inv-copy ir" style="--d:.18s">서로의 하루에 자연스럽게 들어와<br>어느새 가장 좋아하는 사람이 되었습니다.<br>이제 같은 방향으로 걸어가려 합니다.</p>
 
       <div class="inv-lineage" id="familyLine" role="group" aria-label="가족 계보">
-        <div class="lin-rule lin-rule-top" aria-hidden="true">
-          <i class="lin-rule-line lin-rule-l"></i>
-          <span class="lin-rule-label">FAMILY</span>
-          <i class="lin-rule-line lin-rule-r"></i>
-        </div>
+        <div class="lin-ticket" id="linTicket" role="button" tabindex="0" aria-pressed="false" aria-label="가족 티켓 — 탭하여 뒷면 보기">
+          <span class="lin-rivet lin-rivet-l" aria-hidden="true"></span>
+          <span class="lin-rivet lin-rivet-r" aria-hidden="true"></span>
+          <span class="lin-perf lin-perf-top" aria-hidden="true"></span>
+          <span class="lin-notch lin-notch-l" aria-hidden="true"></span>
+          <span class="lin-notch lin-notch-r" aria-hidden="true"></span>
+          <span class="lin-punch" aria-hidden="true"></span>
+          <span class="lin-hint" aria-hidden="true">TAP TO FLIP ↻</span>
 
-        <div class="lin-grid">
-          <div class="lin-row lin-row-groom">
-            <div class="lin-parents">
-              <span class="lin-ptag" aria-hidden="true">GROOM</span>
-              <span class="lin-pname"><span>황현수</span><i aria-hidden="true">·</i><span>이영미</span></span>
+          <div class="lin-flip" id="linFlip">
+            <div class="lin-face lin-face-front" id="linFront">
+              <div class="lin-head">
+                <span class="lin-head-l">
+                  <span class="lin-mark" aria-hidden="true"></span>
+                  <span class="lin-head-label">OUR FAMILY</span>
+                </span>
+                <span class="lin-index">FAMILY · 02</span>
+              </div>
+
+              <div class="lin-cards">
+                <div class="lin-card lin-row-groom">
+                  <span class="lin-ptag" aria-hidden="true">GROOM</span>
+                  <span class="lin-parents"><span>황현수</span><i aria-hidden="true">·</i><span>이영미</span></span>
+                  <span class="lin-hero">
+                    <span class="lin-rel">장남</span>
+                    <span class="lin-child">민승</span>
+                  </span>
+                </div>
+
+                <span class="lin-divider" aria-hidden="true"></span>
+
+                <div class="lin-card lin-row-bride">
+                  <span class="lin-ptag" aria-hidden="true">BRIDE</span>
+                  <span class="lin-parents"><span>이용범</span><i aria-hidden="true">·</i><span>김선애</span></span>
+                  <span class="lin-hero">
+                    <span class="lin-rel">차녀</span>
+                    <span class="lin-child">보영</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="lin-foot">
+                <span class="lin-perf-foot" aria-hidden="true"></span>
+                <p class="lin-tag">
+                  <span class="lin-tag-en">TWO FAMILIES · ONE DAY</span>
+                  <span class="lin-tag-ko">두 가족의 만남</span>
+                </p>
+                <div class="lin-foot-row">
+                  <span class="lin-barcode" aria-hidden="true"></span>
+                  <span class="lin-serial">NO. 2027-0731</span>
+                </div>
+              </div>
             </div>
-            <div class="lin-rail" aria-hidden="true">
-              <span class="lin-rail-base"></span>
-              <span class="lin-rail-fill"></span>
-              <span class="lin-dot-wrap"><span class="lin-ghost"></span><span class="lin-echo lin-echo2"></span><span class="lin-echo lin-echo1"></span><span class="lin-dot"></span></span>
+
+            <div class="lin-face lin-face-back" id="linBack" aria-hidden="true">
+              <div class="lin-head">
+                <span class="lin-head-l">
+                  <span class="lin-mark" aria-hidden="true"></span>
+                  <span class="lin-head-label">OUR FAMILY</span>
+                </span>
+                <span class="lin-index">KEEPSAKE</span>
+              </div>
+              <div class="lin-back-body">
+                <div class="lin-bdate">
+                  <span class="lin-bdate-en">2027.07.31 <i>SAT</i> 12:30</span>
+                  <span class="lin-bdate-ko">APELGAMO JAMSIL · 아펠가모 잠실</span>
+                </div>
+                <div class="lin-bnames">
+                  <p>황현수 · 이영미의 장남 <b>황민승</b></p>
+                  <p>이용범 · 김선애의 차녀 <b>이보영</b></p>
+                </div>
+                <div class="lin-back-foot">
+                  <span class="lin-seal" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0.8L12.98 9.64L19.92 4.08L14.36 11.02L23.2 12L14.36 12.98L19.92 19.92L12.98 14.36L12 23.2L11.02 14.36L4.08 19.92L9.64 12.98L0.8 12L9.64 11.02L4.08 4.08L11.02 9.64Z" fill="currentColor"/></svg>
+                    <span>2027<br>07.31</span>
+                  </span>
+                  <span class="lin-back-hint">다시 탭하여 앞면 ↻</span>
+                </div>
+                <span class="lin-barcode lin-barcode-back" aria-hidden="true"></span>
+              </div>
             </div>
-            <div class="lin-rel">장남</div>
-            <div class="lin-child">민승<i class="lin-cline" aria-hidden="true"></i></div>
           </div>
-
-          <div class="lin-bridge" aria-hidden="true">
-            <span class="lin-bridge-line"></span>
-            <span class="lin-emblem">
-              <i class="lin-pulse"></i>
-              <i class="lin-ring"></i>
-              <span class="lin-x"><svg viewBox="0 0 11 11" aria-hidden="true" focusable="false"><path d="M5.5 0.6V10.4M0.6 5.5H10.4" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="square"/></svg></span>
-            </span>
-          </div>
-
-          <div class="lin-row lin-row-bride">
-            <div class="lin-parents">
-              <span class="lin-ptag" aria-hidden="true">BRIDE</span>
-              <span class="lin-pname"><span>이용범</span><i aria-hidden="true">·</i><span>김선애</span></span>
-            </div>
-            <div class="lin-rail" aria-hidden="true">
-              <span class="lin-rail-base"></span>
-              <span class="lin-rail-fill"></span>
-              <span class="lin-dot-wrap"><span class="lin-ghost"></span><span class="lin-echo lin-echo2"></span><span class="lin-echo lin-echo1"></span><span class="lin-dot"></span></span>
-            </div>
-            <div class="lin-rel">차녀</div>
-            <div class="lin-child">보영<i class="lin-cline" aria-hidden="true"></i></div>
-          </div>
         </div>
-
-        <div class="lin-rule lin-rule-bottom" aria-hidden="true">
-          <i class="lin-rule-line"></i>
-        </div>
-        <p class="lin-stamp">TWO FAMILIES, ONE STORY</p>
       </div>
     </div>
   </section>
@@ -2028,20 +2049,6 @@ html,body,*{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       </div>
     </div>
     <p class="v-sub rise" style="--d:.16s">한국광고문화회관 2층</p>
-
-    <div class="v-dday rise" style="--d:.18s" id="vDday" role="timer" aria-label="예식까지 남은 시간">
-      <span class="v-dday-d" id="vDdayD" aria-hidden="true">D-214</span>
-      <span class="v-dday-dot" aria-hidden="true">·</span>
-      <span class="v-dday-n" id="vDdayH" aria-hidden="true">00</span>
-      <span class="v-dday-c v-dday-c1" aria-hidden="true">:</span>
-      <span class="v-dday-n" id="vDdayM" aria-hidden="true">00</span>
-      <span class="v-dday-c v-dday-c2" aria-hidden="true">:</span>
-      <span class="v-dday-n" id="vDdayS" aria-hidden="true">00</span>
-      <span class="v-dday-cap v-dday-cap-d" aria-hidden="true">DAYS</span>
-      <span class="v-dday-cap v-dday-cap-h" aria-hidden="true">HRS</span>
-      <span class="v-dday-cap v-dday-cap-m" aria-hidden="true">MIN</span>
-      <span class="v-dday-cap v-dday-cap-s" aria-hidden="true">SEC</span>
-    </div>
 
     <dl class="v-list rise" style="--d:.2s">
       <div class="v-row v-row-when">
@@ -3653,7 +3660,7 @@ html,body,*{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   --------------------------------------------------------- */
   const KAKAO_JS_KEY = "f1f4e83e8881a056962d0ae4777c02b9"; // ← 카카오 JavaScript 키 (developers.kakao.com > 내 애플리케이션 > JavaScript 키)
   const PAGE_URL = "https://xvoi.github.io/wedding-invitation-2027/";
-  const OG_IMAGE_URL = PAGE_URL + "og-image.jpg?v=2";
+  const OG_IMAGE_URL = PAGE_URL + "og-image-feed.jpg?v=5";
   const KAKAO_MAP_URL = PAGE_URL + "#location";
 
   function initKakaoShare(){
@@ -3684,8 +3691,8 @@ html,body,*{-webkit-text-size-adjust:100%;text-size-adjust:100%}
             title: '민승 ♥ 보영 결혼합니다',
             description: '2027년 7월 31일 토요일 오후 12시 30분\n아펠가모 잠실 (한국광고문화회관 2층)',
             imageUrl: OG_IMAGE_URL,
-            imageWidth: 1200,
-            imageHeight: 630,
+            imageWidth: 800,
+            imageHeight: 1000,
             link: { mobileWebUrl: PAGE_URL, webUrl: PAGE_URL }
           },
           buttons: [
@@ -3714,86 +3721,117 @@ html,body,*{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   }
 
   /* ---------------------------------------------------------
-     17. FAMILY LINEAGE — V18r2 4열 가족 계보 아트 오브제 (스크롤 드라이브 --p 0→1)
-        · 위치 기반 진행도(누적 아님) — 빠른 스크롤·앵커 점프에도 opacity:0 으로 남지 않음
-        · Stage 1 (0.00–0.25) 룰 확장 + 딥레드 크롭 마크 + 부모 성함 좌우 수렴(±12px)
-        · Stage 2 (0.25–0.55) 레일 드로잉 + 6px 딥레드 리딩 도트 + 에코 도트/고스트 대시 트레일
-        · Stage 3 (0.55–0.80) 관계·자녀 성함 + 딥레드 언더라인 스와이프 + 크로스헤어 서클 엠블럼(× 0→135°)
-        · Stage 4 (0.80–1.00) 원샷 잉크링 펄스 + 딥레드 도트 플랭크 스탬프 캡션
+     17. FAMILY LINEAGE — V18r2 패밀리 티켓 오브제 (스크롤 자기 스냅 · 조용한 라벨 정착 · 뎁스 패럴랙스 · 탭 3D 플립)
+        · --t 0→1 : 상단 92%→62% (또는 카드 전체가 뷰포트에 들어오면) — 티켓 페이드인 · 카드 스냅
+        · --p : 자기 스냅 이징(스무스 + 아주 작은 스프링 오버슈트) → 잠금에서 정확히 0deg / 0px
+        · --q -1→1 : 오브제 중심이 뷰포트 중앙을 지날 때 — 부모 이름 ↔ 자녀 이름 ±6px 패럴랙스
+        · --t ≥ 1(잠금) → is-locked → [장남] [차녀] 조용한 자리잡기(opacity + scale .96→1) 1회 재생
+        · 탭/클릭/Enter/Space → is-flipped 3D 플립(앞면 ↔ 뒷면)
   --------------------------------------------------------- */
   function initLineage(){
     var box = $('#familyLine');
     if (!box) return;
-    if (reduce) { box.style.setProperty('--p', '1'); box.classList.add('is-done'); return; }
-    var raf = 0;
+    var ticket = $('#linTicket');
+    var front = $('#linFront');
+    var back = $('#linBack');
+    var locked = false;
 
-    function progress(){
+    function isFlipped(){ return !!(ticket && ticket.classList.contains('is-flipped')); }
+    function setFlip(on){
+      if (!ticket) return;
+      if (on) ticket.classList.add('is-flipped'); else ticket.classList.remove('is-flipped');
+      ticket.setAttribute('aria-pressed', on ? 'true' : 'false');
+      ticket.setAttribute('aria-label', on ? '가족 티켓 — 탭하여 앞면 보기' : '가족 티켓 — 탭하여 뒷면 보기');
+      if (front) { if (on) front.setAttribute('aria-hidden', 'true'); else front.removeAttribute('aria-hidden'); }
+      if (back) { if (on) back.removeAttribute('aria-hidden'); else back.setAttribute('aria-hidden', 'true'); }
+    }
+    if (ticket) {
+      ticket.addEventListener('click', function(){ setFlip(!isFlipped()); });
+      ticket.addEventListener('keydown', function(e){
+        var k = e.key || '';
+        var c = e.keyCode || e.which || 0;
+        if (k === 'Enter' || k === ' ' || k === 'Spacebar' || c === 13 || c === 32) {
+          e.preventDefault();
+          setFlip(!isFlipped());
+        }
+      });
+      setFlip(false);
+    }
+
+    if (reduce) {
+      box.style.setProperty('--t', '1');
+      box.style.setProperty('--p', '1');
+      box.style.setProperty('--q', '0');
+      box.classList.add('is-locked');
+      return;
+    }
+
+    var raf = 0;
+    function clamp01(v){ return v < 0 ? 0 : (v > 1 ? 1 : v); }
+    function easeSnap(t){
+      if (t <= 0) return 0;
+      if (t >= 1) return 1;
+      var s = t * t * (3 - 2 * t);
+      if (t > 0.62) s += 0.06 * Math.sin(Math.PI * ((t - 0.62) / 0.38));
+      return s;
+    }
+    function metrics(){
       var vh = window.innerHeight || root.clientHeight || 1;
       var r = box.getBoundingClientRect();
-      var start = vh * 0.78;
-      var end = vh * 0.28;
-      var p = (start - r.top) / (start - end);
-      if (p < 0) p = 0; else if (p > 1) p = 1;
-      return p;
+      var h = r.height || 1;
+      var enter = vh * 0.92;
+      var lock = vh * 0.62;
+      var t;
+      if (r.top <= lock || r.bottom <= vh) t = 1;
+      else t = (enter - r.top) / (enter - lock);
+      t = clamp01(t);
+      /* 뎁스 패럴랙스: 오브제 중심이 뷰포트 중앙 기준 위/아래 어디에 있나 (-1..1) */
+      var cy = r.top + h * 0.5;
+      var q = (vh * 0.5 - cy) / (vh * 0.5 + h * 0.5);
+      if (q < -1) q = -1; else if (q > 1) q = 1;
+      return { t: t, q: q };
     }
     function render(){
       raf = 0;
-      var p = progress();
-      box.style.setProperty('--p', p.toFixed(4));
-      if (p >= 1) box.classList.add('is-done'); else box.classList.remove('is-done');
+      var m = metrics();
+      box.style.setProperty('--t', m.t.toFixed(4));
+      box.style.setProperty('--p', easeSnap(m.t).toFixed(4));
+      box.style.setProperty('--q', m.q.toFixed(4));
+      var lk = m.t >= 0.9999;
+      if (lk !== locked) {
+        locked = lk;
+        if (locked) box.classList.add('is-locked'); else box.classList.remove('is-locked');
+      }
     }
     function request(){
       if (raf) return;
       if (window.requestAnimationFrame) raf = window.requestAnimationFrame(render);
       else raf = window.setTimeout(render, 16);
     }
-    box.style.setProperty('--p', progress().toFixed(4));
+    var m0 = metrics();
+    box.style.setProperty('--t', m0.t.toFixed(4));
+    box.style.setProperty('--p', easeSnap(m0.t).toFixed(4));
+    box.style.setProperty('--q', m0.q.toFixed(4));
     box.classList.add('is-armed');
+    if (m0.t >= 0.9999) { locked = true; box.classList.add('is-locked'); }
     request();
 
     window.addEventListener('scroll', request, { passive: true });
     window.addEventListener('resize', request, { passive: true });
     window.addEventListener('pageshow', request);
     window.addEventListener('load', request);
-    window.addEventListener('beforeprint', function(){ box.style.setProperty('--p', '1'); box.classList.add('is-done'); });
+    window.addEventListener('beforeprint', function(){
+      box.classList.remove('is-armed');
+      box.style.setProperty('--t', '1');
+      box.style.setProperty('--p', '1');
+      box.style.setProperty('--q', '0');
+      box.classList.add('is-locked');
+    });
     if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(request);
   }
 
   /* ---------------------------------------------------------
-     19. D-DAY — 예식까지 남은 시간 (2027-07-31 12:30:00 KST)
-        · tabular 숫자로 초마다 감소 · 예식 시각 이후 WEDDING DAY 고정
-  --------------------------------------------------------- */
-  function initDday(){
-    var box = $('#vDday');
-    if (!box) return;
-    var TARGET = Date.parse('2027-07-31T12:30:00+09:00');
-    if (isNaN(TARGET)) return;
-    var dEl = $('#vDdayD'), hEl = $('#vDdayH'), mEl = $('#vDdayM'), sEl = $('#vDdayS');
-    var timer = null;
-    function pad(n){ return n < 10 ? '0' + n : '' + n; }
-    function tick(){
-      var diff = TARGET - Date.now();
-      if (diff <= 0) {
-        box.classList.add('is-past');
-        if (dEl) dEl.textContent = 'WEDDING DAY';
-        if (timer) { clearInterval(timer); timer = null; }
-        return;
-      }
-      var sec = Math.floor(diff / 1000);
-      var days = Math.floor(sec / 86400); sec -= days * 86400;
-      var hrs = Math.floor(sec / 3600); sec -= hrs * 3600;
-      var mins = Math.floor(sec / 60); sec -= mins * 60;
-      if (dEl) dEl.textContent = 'D-' + days;
-      if (hEl) hEl.textContent = pad(hrs);
-      if (mEl) mEl.textContent = pad(mins);
-      if (sEl) sEl.textContent = pad(sec);
-    }
-    tick();
-    if (!box.classList.contains('is-past')) timer = setInterval(tick, 1000);
-  }
-
-  /* ---------------------------------------------------------
-     20. TRANSIT DETAILS — ＋ 버스 · 자가용 상세 안내 아코디언
+     19. TRANSIT DETAILS — ＋ 버스 · 자가용 상세 안내 아코디언
         · 네이티브 <details> 유지 + 높이 트랜지션으로 부드럽게
   --------------------------------------------------------- */
   function initTransitMore(){
@@ -3851,7 +3889,6 @@ html,body,*{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   safe(initReveal);
   safe(initScroll);
   safe(initLineage);
-  safe(initDday);
   safe(initTransitMore);
   safe(initAccent);
   safe(initMarquee);
